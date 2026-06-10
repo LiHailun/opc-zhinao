@@ -8,6 +8,14 @@
 
 ---
 
+## 快速链接
+
+- 🌐 **官方网站**：http://opc.soberli.com
+- 📦 **开源仓库**：https://gitee.com/zx_allen_li/opc_skills.git
+- 📖 **使用文档**：见下方"快速开始"
+
+---
+
 ## 什么是OPC智脑？
 
 OPC智脑是一套将**创业诊断方法论产品化**的AI Skills系统。
@@ -112,28 +120,37 @@ skill-xxx/
 **⚠️ 重要：OPC智脑的文件结构**
 
 ```
-opc-zhinao/                           # 根目录（你的代码仓库）
-├── opc-skills/                       # opc-skills包（本目录）
-│   ├── AGENTS.md                    # Agent指令文件（完整版）⭐
-│   ├── install-codearts.sh          # 码道IDE安装脚本 ⭐
-│   ├── install-cursor.sh            # Cursor IDE安装脚本
-│   ├── install-vscode.sh            # VSCode安装脚本
-│   ├── install-prompt.sh            # 通用Prompt安装脚本
-│   ├── src/prompts/                 # Prompt源文件（用于其他IDE）
-│   │   ├── system-persona.md        # 智能体人设
-│   │   └── core-hub.md              # 核心调度逻辑
-│   ├── skills-registry.json         # Skills注册表
-│   └── README.md                    # 本文档
-└── .codeartsdoer/skills/            # Skills实现文件
-    ├── skill1-idea-feasibility/
-    ├── skill2-mvp-design/
-    └── ...
+opc_skills/                            # 开源仓库根目录
+├── AGENTS.md                          # Agent指令文件（完整版）⭐
+├── install-codearts.sh                # 码道IDE安装脚本 ⭐
+├── install-prompt.sh                  # 通用Prompt安装脚本
+├── verify-install.sh                  # 安装验证脚本
+├── skills/                            # 8个独立Skill模块
+│   ├── skill1-idea-feasibility/
+│   │   ├── SKILL.md                   # Skill实现（码道IDE使用）
+│   │   ├── skill.json                 # Skill配置
+│   │   ├── prompt.md                  # Prompt文本
+│   │   └── index.ts                   # TypeScript代码
+│   ├── skill2-mvp-design/
+│   ├── skill3-opc-compliance/
+│   ├── skill4-seed-coldstart/
+│   ├── skill5-scale-growth/
+│   ├── feasibility-scoring/
+│   ├── report-export/
+│   └── user-feedback/
+├── src/                               # 核心引擎
+│   ├── prompts/                       # Prompt源文件
+│   │   ├── system-persona.md
+│   │   └── core-hub.md
+│   └── ...
+├── skills-registry.json               # Skills注册表
+└── README.md                          # 本文档
 ```
 
 **⚠️ AGENTS.md维护说明**：
-- `opc-skills/AGENTS.md` 是完整版，包含所有配置（五阶段Skills、报告导出、用户反馈等）
+- `AGENTS.md` 是完整版，包含所有配置（五阶段Skills、报告导出、用户反馈等）
 - 安装时直接复制到目标项目
-- 如需修改，修改`opc-skills/AGENTS.md`后重新安装即可
+- 如需修改，修改`AGENTS.md`后重新安装即可
 
 ---
 
@@ -199,34 +216,7 @@ user-feedback=true
 
 ---
 
-#### 1.2 Cursor IDE安装
-
-```bash
-cd opc-skills
-bash install-cursor.sh /path/to/your-project
-```
-
-**安装后自动生成**：
-- ✅ `.cursorrules` - Cursor IDE配置文件
-- ✅ `OPC-ZHINAO-README.md` - 使用说明
-- ✅ **询问是否删除opc-skills目录**（保持项目清爽）
-
----
-
-#### 1.3 VSCode + Copilot安装
-
-```bash
-cd opc-skills
-bash install-vscode.sh /path/to/your-project
-```
-
-**安装后自动生成**：
-- ✅ `.github/copilot-instructions.md` - Copilot指令文件
-- ✅ **询问是否删除opc-skills目录**（保持项目清爽）
-
----
-
-#### 1.4 通用Prompt安装（适用任何AI平台）
+#### 1.2 通用Prompt安装（适用任何AI平台）
 
 ```bash
 cd opc-skills
