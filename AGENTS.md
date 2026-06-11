@@ -1,7 +1,14 @@
 # AGENTS.md - OPC智脑统一集成配置
 
-> 本文件为码道IDE智能体配置入口
-> Skills模块见：`.codeartsdoer/skills/`（每个Skill为 `SKILL.md` 格式）
+> 本文件为OPC智脑的核心指令文件，包含完整的五阶段诊断逻辑和Skills配置。
+> 
+> **各IDE使用方式**：
+> - **码道IDE**：直接使用本文件 + `.codeartsdoer/skills/`目录
+> - **Cursor**：转换为`.cursorrules`文件 + `skills/`目录
+> - **VSCode**：转换为`.github/copilot-instructions.md` + `skills/`目录
+> - **通用Prompt**：转换为`opc-zhinao-prompt.md` + `skills/`目录
+> 
+> **Skills模块**：每个Skill为`SKILL.md`格式，包含YAML frontmatter（name + description）
 
 ---
 
