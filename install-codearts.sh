@@ -4,6 +4,14 @@
 # 作者：李屹镒（公众号：科技新潮。视频号：小李君与AI）
 # 用法：bash install-codearts.sh [目标项目路径]
 # 说明：自动生成AGENTS.md和opc-zhinao.json，复制skills到目标项目
+#
+# ⚠️ 重要约束：
+# 本脚本仅适用于【码道CodeArts IDE】
+# 其他IDE请优先使用对应的安装脚本：
+#   - Cursor IDE：install-cursor.sh（如不存在，可参考本脚本适配）
+#   - VSCode + Copilot：install-vscode.sh（如不存在，可参考本脚本适配）
+#   - 通用Prompt：install-prompt.sh（适用于任何AI平台）
+# 如其他IDE的脚本不存在，可参考本脚本进行适配
 
 set -e
 
@@ -22,6 +30,9 @@ TARGET_DIR="${1:-.}"
 echo -e "${BLUE}========================================${NC}"
 echo -e "${BLUE}  OPC智脑 - 码道IDE一键安装${NC}"
 echo -e "${BLUE}========================================${NC}"
+echo ""
+echo -e "${YELLOW}⚠️ 本脚本仅适用于【码道CodeArts IDE】${NC}"
+echo -e "${YELLOW}   其他IDE请使用对应的安装脚本或参考本脚本适配${NC}"
 echo ""
 
 # 检查目标目录是否存在
