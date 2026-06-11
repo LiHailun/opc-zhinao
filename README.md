@@ -216,16 +216,68 @@ user-feedback=true
 
 ---
 
-#### 1.2 通用Prompt安装（适用任何AI平台）
+#### 1.2 CodeBuddy/WorkBuddy安装
+
+```bash
+cd opc-skills
+bash install-codebuddy.sh /path/to/your-project
+```
+
+**安装特性**：
+- ✅ 只复制SKILL.md文件（不复制整个skill目录）
+- ✅ 自动生成skills-registry.json
+- ✅ **询问是否删除opc-skills目录**（需输入"DELETE"确认）
+
+**安装后文件结构**：
+```
+your-project/
+├── AGENTS.md
+└── .codebuddy/
+    ├── skills-registry.json      # 自动生成
+    └── skills/                   # 只包含SKILL.md
+        ├── skill1-idea-feasibility/
+        │   └── SKILL.md
+        ├── skill2-mvp-design/
+        │   └── SKILL.md
+        └── ...
+```
+
+---
+
+#### 1.3 通用Prompt安装（适用任何AI平台）
 
 ```bash
 cd opc-skills
 bash install-prompt.sh /path/to/your-project
 ```
 
-**安装后自动生成**：
-- ✅ `opc-zhinao-prompt.md` - 通用Prompt文件
+**支持的IDE列表**：
+
+**国内主流IDE**：
+- 码道IDE（CodeArts）
+- 通义灵码（阿里云）
+- 百度Comate
+- 腾讯云AI代码助手
+- 豆包MarsCode（字节跳动）
+- CodeGeeX（智谱）
+- 讯飞iFlyCode
+
+**国际主流IDE**：
+- Cursor
+- VSCode + Copilot
+- Windsurf
+- CodeBuddy/WorkBuddy
+
+**安装特性**：
+- ✅ 自动检测12种IDE环境
+- ✅ 提供友好的选择菜单
+- ✅ 只复制SKILL.md文件（不复制整个skill目录）
 - ✅ **询问是否删除opc-skills目录**（保持项目清爽）
+
+**安装后自动生成**：
+- ✅ `AGENTS.md` - 完整版配置文件
+- ✅ `opc-zhinao-prompt.md` - 通用Prompt文件（通用模式）
+- ✅ `skills/` - 所有Skills模块（只包含SKILL.md）
 
 **使用方式**：
 - **OpenAI/Claude**：复制到System Prompt
@@ -234,40 +286,7 @@ bash install-prompt.sh /path/to/your-project
 
 ---
 
-### 方式2：手动安装
-
-**步骤1：复制必需文件**
-
-```bash
-# 创建目标项目目录结构
-mkdir -p your-project/.codeartsdoer/agents
-mkdir -p your-project/.codeartsdoer/skills
-
-# 复制Agent配置
-cp opc-zhinao/AGENTS.md your-project/
-cp opc-zhinao/.codeartsdoer/agents/opc-zhinao.json your-project/.codeartsdoer/agents/
-
-# 复制所有skills
-cp -r opc-zhinao/.codeartsdoer/skills/* your-project/.codeartsdoer/skills/
-```
-
-**步骤2：验证安装**
-
-```bash
-# 检查文件是否完整
-ls -la your-project/AGENTS.md
-ls -la your-project/.codeartsdoer/agents/opc-zhinao.json
-ls -la your-project/.codeartsdoer/skills/
-```
-
-**步骤3：在IDE中使用**
-
-- **码道IDE**：打开项目，自动识别
-- **其他IDE**：将`AGENTS.md`内容作为system prompt
-
----
-
-### 方式3：作为npm包使用
+### 方式2：作为npm包使用
 
 ```bash
 npm install opc-skills
@@ -358,6 +377,50 @@ rm -rf .codeartsdoer/agents/opc-zhinao.json
 rm -rf .codeartsdoer/skills/
 ```
 
+**更多问题**：详见 [FAQ文档](docs/faq.md)
+
+---
+
+## 实际使用场景
+
+### 场景1：创业Idea验证
+
+**用户画像**：有想法但不确定可行性
+
+**使用步骤**：
+1. 描述你的创业Idea（行业、痛点、目标用户）
+2. OPC智脑自动触发Skill1（Idea可行性研判）
+3. 获得三维评分（需求可行性、市场空间、个人匹配度）
+4. 根据评分决策：继续推进 / 调整方向 / 放弃
+
+### 场景2：MVP设计
+
+**用户画像**：已验证需求，需要设计最小可行产品
+
+**使用步骤**：
+1. 告知已通过需求验证
+2. OPC智脑自动触发Skill2（MVP精益设计）
+3. 获得功能裁剪建议、交付成本测算、三层产品体系
+4. 执行首单冷交付验证
+
+### 场景3：合规落地
+
+**用户画像**：准备注册公司/个体户
+
+**使用步骤**：
+1. 告知需要注册主体
+2. OPC智脑自动触发Skill3（OPC合规落地）
+3. 获得注册流程、财税规划、商用模板
+4. 按步骤完成合规落地
+
+**更多场景**：详见 [使用场景文档](docs/usage-scenarios.md)
+
+---
+
+## 故障排查
+
+遇到问题？请查看 [故障排查指南](docs/troubleshooting.md)
+
 ---
 
 ## 跨阶段Skills
@@ -375,6 +438,16 @@ rm -rf .codeartsdoer/skills/
 | 平台 | 集成方式 | 需要文件 |
 |------|---------|---------|
 | **码道IDE** | 自动识别 | opc-zhinao.json + AGENTS.md |
+| **通义灵码** | 自动识别 | AGENTS.md + skills/ |
+| **百度Comate** | 自动识别 | AGENTS.md + skills/ |
+| **腾讯云AI代码助手** | 自动识别 | AGENTS.md + skills/ |
+| **豆包MarsCode** | 自动识别 | AGENTS.md + skills/ |
+| **CodeGeeX** | 自动识别 | AGENTS.md + skills/ |
+| **讯飞iFlyCode** | 自动识别 | AGENTS.md + skills/ |
+| **Cursor** | 自动识别 | .cursorrules + skills/ |
+| **VSCode + Copilot** | 自动识别 | copilot-instructions.md + skills/ |
+| **Windsurf** | 自动识别 | AGENTS.md + skills/ |
+| **CodeBuddy/WorkBuddy** | 自动识别 | skills-registry.json + skills/ |
 | **Coze** | 粘贴prompt.md | skills/xxx/prompt.md |
 | **Dify** | 粘贴prompt.md | skills/xxx/prompt.md |
 | **OpenAI API** | system prompt | skills/xxx/prompt.md |

@@ -23,16 +23,16 @@ show_help() {
     echo ""
     echo "支持的IDE类型："
     echo "  codearts    码道IDE（完整功能，推荐）"
-    echo "  cursor      Cursor IDE"
-    echo "  vscode      VSCode + GitHub Copilot"
-    echo "  prompt      通用Prompt（适用任何AI平台）"
+    echo "  prompt      通用安装（自动检测IDE环境）"
     echo ""
     echo "示例："
     echo "  bash install.sh codearts /path/to/project"
-    echo "  bash install.sh cursor ."
     echo "  bash install.sh prompt /path/to/project"
+    echo "  bash install.sh prompt .              # 自动检测当前项目IDE"
     echo ""
-    echo "如果不指定IDE类型，会进入交互式选择。"
+    echo "说明："
+    echo "  - codearts：使用install-codearts.sh（码道IDE专用）"
+    echo "  - prompt：使用install-prompt.sh（智能检测，支持码道/Cursor/VSCode/通用）"
 }
 
 # 检查参数
@@ -51,24 +51,16 @@ if [ -z "$IDE_TYPE" ]; then
     echo -e "${BLUE}  OPC智脑 - 一键安装${NC}"
     echo -e "${BLUE}========================================${NC}"
     echo ""
-    echo "请选择目标IDE："
+    echo "请选择安装方式："
     echo ""
-    echo "  1) 码道IDE（完整功能，推荐）"
-    echo "  2) Cursor IDE"
-    echo "  3) VSCode + GitHub Copilot"
-    echo "  4) 通用Prompt（适用任何AI平台）"
+    echo "  1) 码道IDE（使用install-codearts.sh）"
+    echo "  2) 通用安装（使用install-prompt.sh，自动检测IDE环境）"
     echo ""
-    read -p "请输入选项 [1-4]: " choice
+    read -p "请输入选项 [1-2，默认2]: " choice
     
     case $choice in
         1) IDE_TYPE="codearts" ;;
-        2) IDE_TYPE="cursor" ;;
-        3) IDE_TYPE="vscode" ;;
-        4) IDE_TYPE="prompt" ;;
-        *)
-            echo -e "${YELLOW}无效选项，退出${NC}"
-            exit 1
-            ;;
+        *) IDE_TYPE="prompt" ;;
     esac
     
     read -p "请输入目标项目路径（默认为当前目录）: " input_dir
@@ -76,12 +68,24 @@ if [ -z "$IDE_TYPE" ]; then
 fi
 
 # 执行对应的安装脚本
-INSTALL_SCRIPT="$SCRIPT_DIR/install-$IDE_TYPE.sh"
+case "$IDE_TYPE" in
+    codearts)
+        INSTALL_SCRIPT="$SCRIPT_DIR/install-codearts.sh"
+        ;;
+    prompt)
+        INSTALL_SCRIPT="$SCRIPT_DIR/install-prompt.sh"
+        ;;
+    *)
+        # cursor、vscode等统一使用install-prompt.sh
+        echo -e "${YELLOW}提示：'$IDE_TYPE' 将使用通用安装脚本（install-prompt.sh）${NC}"
+        echo -e "${YELLOW}      install-prompt.sh 会自动检测并适配目标IDE环境${NC}"
+        echo ""
+        INSTALL_SCRIPT="$SCRIPT_DIR/install-prompt.sh"
+        ;;
+esac
 
 if [ ! -f "$INSTALL_SCRIPT" ]; then
-    echo -e "${YELLOW}错误：不支持的IDE类型 '$IDE_TYPE'${NC}"
-    echo ""
-    show_help
+    echo -e "${RED}错误：安装脚本不存在 '$INSTALL_SCRIPT'${NC}"
     exit 1
 fi
 
