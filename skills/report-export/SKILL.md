@@ -103,6 +103,195 @@ description: "诊断完成后一键导出报告，支持Markdown和HTML格式。
    - 告知用户文件位置
    - 提供使用提示
 
+#### HTML可视化首屏规范（核心优化）
+
+**设计目标**：先让用户直观看到整体结果，再吸引阅读后续详细内容，避免长篇文字枯燥。
+
+**首屏结构（左右布局，必须放在报告最顶部，紧跟标题之后）**：
+
+**⚠️ 必须使用以下HTML模板，禁止自由调整结构。仅替换{}占位符内容。**
+
+```html
+<!-- ====== 首屏仪表盘（禁止修改结构，仅替换{}占位符） ====== -->
+<div style="display:flex;gap:30px;margin-bottom:30px;">
+  <!-- 左侧：雷达图+条形图 -->
+  <div style="flex:0 0 340px;">
+    {雷达图SVG}
+    <!-- 维度条形图（固定在雷达图下方） -->
+    <div style="margin-top:10px;">
+      <div style="display:flex;align-items:center;margin-bottom:8px;font-size:13px;">
+        <span style="flex:0 0 90px;text-align:right;padding-right:10px;color:#555;">需求可行性</span>
+        <div style="flex:1;height:18px;background:#eee;border-radius:9px;overflow:hidden;"><div style="height:100%;border-radius:9px;width:{v0}%;background:{c0};"></div></div>
+        <span style="flex:0 0 50px;text-align:right;font-weight:700;font-size:13px;color:{c0};">{v0}</span>
+      </div>
+      <div style="display:flex;align-items:center;margin-bottom:8px;font-size:13px;">
+        <span style="flex:0 0 90px;text-align:right;padding-right:10px;color:#555;">市场空间</span>
+        <div style="flex:1;height:18px;background:#eee;border-radius:9px;overflow:hidden;"><div style="height:100%;border-radius:9px;width:{v1}%;background:{c1};"></div></div>
+        <span style="flex:0 0 50px;text-align:right;font-weight:700;font-size:13px;color:{c1};">{v1}</span>
+      </div>
+      <div style="display:flex;align-items:center;margin-bottom:8px;font-size:13px;">
+        <span style="flex:0 0 90px;text-align:right;padding-right:10px;color:#555;">个人匹配度</span>
+        <div style="flex:1;height:18px;background:#eee;border-radius:9px;overflow:hidden;"><div style="height:100%;border-radius:9px;width:{v2}%;background:{c2};"></div></div>
+        <span style="flex:0 0 50px;text-align:right;font-weight:700;font-size:13px;color:{c2};">{v2}</span>
+      </div>
+      <div style="display:flex;align-items:center;margin-bottom:8px;font-size:13px;">
+        <span style="flex:0 0 90px;text-align:right;padding-right:10px;color:#555;">产品成熟度</span>
+        <div style="flex:1;height:18px;background:#eee;border-radius:9px;overflow:hidden;"><div style="height:100%;border-radius:9px;width:{v3}%;background:{c3};"></div></div>
+        <span style="flex:0 0 50px;text-align:right;font-weight:700;font-size:13px;color:{c3};">{v3}</span>
+      </div>
+      <div style="display:flex;align-items:center;margin-bottom:8px;font-size:13px;">
+        <span style="flex:0 0 90px;text-align:right;padding-right:10px;color:#555;">合规就绪度</span>
+        <div style="flex:1;height:18px;background:#eee;border-radius:9px;overflow:hidden;"><div style="height:100%;border-radius:9px;width:{v4}%;background:{c4};"></div></div>
+        <span style="flex:0 0 50px;text-align:right;font-weight:700;font-size:13px;color:{c4};">{v4}</span>
+      </div>
+    </div>
+  </div>
+  <!-- 右侧：评分+概况 -->
+  <div style="flex:1;display:flex;flex-direction:column;gap:16px;">
+    <!-- 综合评分 -->
+    <div style="text-align:center;padding:20px;background:#fef9f3;border-radius:10px;border:1px solid #fde8cd;">
+      <div style="font-size:54px;font-weight:900;color:{scoreColor};line-height:1.1;">{score}</div>
+      <div style="font-size:16px;color:#666;margin-top:4px;">综合可行度</div>
+      <span style="display:inline-block;padding:3px 12px;border-radius:4px;font-size:13px;font-weight:600;color:#fff;background:{scoreColor};">{level}</span>
+      <span style="display:inline-block;padding:3px 12px;border-radius:4px;font-size:13px;font-weight:600;color:#fff;background:#e8792b;">{stage}</span>
+    </div>
+    <!-- 诊断概况 -->
+    <div style="background:#fef9f3;border-left:3px solid #e8792b;padding:16px 20px;border-radius:0 8px 8px 0;">
+      <div style="display:flex;margin-bottom:8px;"><span style="flex:0 0 80px;font-weight:700;color:#e8792b;font-size:14px;">当前阶段</span><span style="flex:1;font-size:14px;color:#444;">{当前阶段内容}</span></div>
+      <div style="display:flex;margin-bottom:8px;"><span style="flex:0 0 80px;font-weight:700;color:#e8792b;font-size:14px;">核心卡点</span><span style="flex:1;font-size:14px;color:#444;">{核心卡点内容}</span></div>
+      <div style="display:flex;margin-bottom:8px;"><span style="flex:0 0 80px;font-weight:700;color:#e8792b;font-size:14px;">最该做的</span><span style="flex:1;font-size:14px;color:#444;">{最该做的内容}</span></div>
+      <div style="display:flex;"><span style="flex:0 0 80px;font-weight:700;color:#e8792b;font-size:14px;">最大风险</span><span style="flex:1;font-size:14px;color:#444;">{最大风险内容}</span></div>
+    </div>
+  </div>
+</div>
+<!-- ====== 首屏仪表盘结束 ====== -->
+```
+
+**占位符说明**：
+- `{v0}-{v4}`：五维度分值（0-100）
+- `{c0}-{c4}`：条形图颜色（≥70用#27ae60，50-69用#f39c12，<50用#e74c3c）
+- `{score}`：综合可行度分数
+- `{scoreColor}`：分数颜色（80-100用#27ae60，60-79用#f39c12，40-59用#e8792b，0-39用#e74c3c）
+- `{level}`：等级文字（高度可行/可行但需突破/有挑战/不可行）
+- `{stage}`：当前阶段名称
+- `{雷达图SVG}`：使用下方SVG模板骨架（仅替换数据点坐标和分值）
+- `{当前阶段内容}`等：诊断概况4行内容（大白话）
+
+**关键约束**：
+1. 禁止修改HTML结构（flex布局、gap、顺序等），仅替换{}占位符
+2. 维度条形图固定在雷达图下方（左侧div内），综合评分和概况固定在右侧div内
+3. 雷达图SVG使用下方模板骨架，仅替换数据点坐标和分值
+
+**雷达图技术实现**：
+- 使用纯SVG内嵌绘制，不依赖任何JS库或外部资源
+- 五个轴：需求可行性、市场空间、个人匹配度、产品成熟度、合规就绪度
+- 分值0-100，用填充区域直观展示各维度强弱
+- 颜色方案：填充区用半透明橙色(#e8792b, opacity 0.25)，边线用实色橙色(#e8792b)
+- 轴线和标签用深灰色(#555)
+
+**雷达图精确坐标规范（必须严格遵守，禁止自由计算）**：
+
+```
+viewBox="0 0 400 360"  显示宽度340  显示高度310
+圆心 cx=200 cy=170
+最大半径 R=110
+五轴角度（从正上方顺时针）：
+  轴0 需可行性  -90°   顶点(200, 60)
+  轴1 市场空间  -18°   顶点(305, 136)
+  轴2 个人匹配   54°   顶点(265, 259)
+  轴3 产品成熟  126°   顶点(135, 259)
+  轴4 合规就绪  198°   顶点(95, 136)
+
+坐标计算公式（角度转弧度）：
+  x_i = cx + R × sin(角度_i × π/180)
+  y_i = cy - R × cos(角度_i × π/180)
+
+数据点坐标（分值v_i取值0-100）：
+  x_i = cx + R × (v_i/100) × sin(角度_i × π/180)
+  y_i = cy - R × (v_i/100) × cos(角度_i × π/180)
+
+网格层（3层）：R×0.33=36.3  R×0.67=73.7  R×1.0=110
+```
+
+**标签定位规范**：
+```
+轴0 需可行性  x=200 y=42  text-anchor=middle
+轴1 市场空间  x=315 y=140 text-anchor=start
+轴2 个人匹配  x=275 y=275 text-anchor=start
+轴3 产品成熟  x=125 y=275 text-anchor=end
+轴4 合规就绪  x=85  y=140 text-anchor=end
+标签font-size=13  fill=#555
+分值标注font-size=11  fill=#e8792b  font-weight=700  偏移标签下方14px
+```
+
+**SVG模板骨架（直接填入分值，禁止修改结构）**：
+```xml
+<svg viewBox="0 0 400 360" width="340" height="310" xmlns="http://www.w3.org/2000/svg">
+  <!-- 轴线 -->
+  <g stroke="#ddd" stroke-width="1">
+    <line x1="200" y1="170" x2="200" y2="60"/>
+    <line x1="200" y1="170" x2="305" y2="136"/>
+    <line x1="200" y1="170" x2="265" y2="259"/>
+    <line x1="200" y1="170" x2="135" y2="259"/>
+    <line x1="200" y1="170" x2="95"  y2="136"/>
+  </g>
+  <!-- 网格五边形 -->
+  <g fill="none" stroke="#e8e8e8" stroke-width="0.8">
+    <polygon points="200,60 305,136 265,259 135,259 95,136"/>
+    <polygon points="200,133 270,153 249,215 151,215 130,153"/>
+    <polygon points="200,107 237,144 226,191 174,191 163,144"/>
+  </g>
+  <!-- 数据区域（按公式计算5个数据点坐标后填入） -->
+  <polygon points="{x0},{y0} {x1},{y1} {x2},{y2} {x3},{y3} {x4},{y4}"
+    fill="#e8792b" fill-opacity="0.25" stroke="#e8792b" stroke-width="2.2"/>
+  <!-- 数据点 -->
+  <g fill="#e8792b">
+    <circle cx="{x0}" cy="{y0}" r="4"/>
+    <circle cx="{x1}" cy="{y1}" r="4"/>
+    <circle cx="{x2}" cy="{y2}" r="4"/>
+    <circle cx="{x3}" cy="{y3}" r="4"/>
+    <circle cx="{x4}" cy="{y4}" r="4"/>
+  </g>
+  <!-- 标签 -->
+  <g font-size="13" fill="#555">
+    <text x="200" y="42"  text-anchor="middle">需求可行性</text>
+    <text x="315" y="140" text-anchor="start">市场空间</text>
+    <text x="275" y="275" text-anchor="start">个人匹配度</text>
+    <text x="125" y="275" text-anchor="end">产品成熟度</text>
+    <text x="85"  y="140" text-anchor="end">合规就绪度</text>
+  </g>
+  <!-- 分值标注 -->
+  <g font-size="11" fill="#e8792b" font-weight="700">
+    <text x="200" y="56"  text-anchor="middle">{v0}</text>
+    <text x="315" y="154" text-anchor="start">{v1}</text>
+    <text x="275" y="289" text-anchor="start">{v2}</text>
+    <text x="125" y="289" text-anchor="end">{v3}</text>
+    <text x="85"  y="154" text-anchor="end">{v4}</text>
+  </g>
+</svg>
+```
+
+**关键约束**：必须使用上述模板骨架，仅替换`{x_i},{y_i}`和`{v_i}`，禁止修改viewBox、圆心、半径、轴角度、标签坐标等任何固定参数
+
+
+**五维度分值来源**：
+- 需求可行性：来自Skill1诊断的可行度评分
+- 市场空间：来自Skill1诊断的市场空间评分
+- 个人匹配度：来自Skill1诊断的个人匹配度评分
+- 产品成熟度：根据是否有MVP、是否有付费用户判定（无产品=0，有Idea=30，有MVP=60，有付费用户=80，有复购=100）
+- 合规就绪度：根据是否注册主体、是否有合同、是否有财税规划判定（均无=0，有主体=40，有主体+合同=70，全部就绪=100）
+
+**综合可行度计算**：
+```
+综合可行度 = 需求可行性 × 0.4 + 市场空间 × 0.3 + 个人匹配度 × 0.3
+```
+
+**可行性等级判定**：
+- 80-100分：高度可行（绿灯 #27ae60）
+- 60-79分：可行但需突破（黄灯 #f39c12）
+- 40-59分：有挑战（橙灯 #e8792b）
+- 0-39分：不可行（红灯 #e74c3c）
+
 #### 文件生成策略
 
 **策略1：直接生成（推荐）**
@@ -110,17 +299,18 @@ description: "诊断完成后一键导出报告，支持Markdown和HTML格式。
 - 不依赖外部库或工具
 - 速度最快，兼容性最好
 
-**策略2：简化格式**
-- HTML：生成美观的网页格式文档（标题、段落、列表、表格）
-- 不追求完美排版，保证内容完整即可
-   - 浏览器直接打开，无需额外软件
+**策略2：可视化优先（HTML）**
+- HTML首屏必须包含：五维度雷达图 + 综合评分 + 一段话概况
+- 雷达图用纯SVG内嵌，确保零依赖、双击即开
+- 首屏之后才是详细诊断内容（表格、列表等）
+- 整体风格：橙色主色调，专业简洁，可打印
 
 **策略3：兜底方案**
 - 如果HTML生成失败，至少保证Markdown文件生成成功
 
 ### 导出文件命名规则
 
-文件名格式：`OPC智脑诊断报告_{项目名称}_{日期}.{扩展名}`
+文件名格式：`OPC智脑诊断报告_{项目名}_{日期}.{扩展名}`
 
 示例：
 - `OPC智脑诊断报告_智能电蚊拍Idea_2026-06-09.md`
@@ -132,10 +322,10 @@ description: "诊断完成后一键导出报告，支持Markdown和HTML格式。
 ```
 opc-reports/
 ├── 2026-06-09/
-│   ├── OPC智脑诊断报告_智能电蚊拍Idea.md
-│   ├── OPC智脑诊断报告_智能电蚊拍Idea.html
-│   ├── OPC智脑诊断报告_社区治理SaaS.md
-│   ├── OPC智脑诊断报告_社区治理SaaS.html
+│   ├── OPC智脑诊断报告_智能电蚊拍Idea_2026-06-09.md
+│   ├── OPC智脑诊断报告_智能电蚊拍Idea_2026-06-09.html
+│   ├── OPC智脑诊断报告_社区治理SaaS_2026-06-09.md
+│   ├── OPC智脑诊断报告_社区治理SaaS_2026-06-09.html
 ```
 
 ### 异常处理（用户友好）
@@ -238,8 +428,8 @@ OPC智脑：⏳ 正在生成HTML文档...
 4. **错误友好**：导出失败时提供清晰的错误信息和解决方案
 5. **文件管理**：按日期自动分类存储，避免文件混乱
 6. **AI标识原则**：在Markdown和HTML文档末尾必须添加AI生成标识，格式如下：
-   - Markdown：在文档末尾添加 `---\n\n**本报告由OPC智脑（AI）生成**\n\n生成时间：{日期时间}\n\n---`
-   - HTML：在页面底部添加醒目的AI生成标识区域，包含"本报告由OPC智脑（AI）生成"和生成时间
+   - Markdown：在文档末尾添加 `---\n\n**本报告由OPC智脑（AI）生成**\n\n作者：李屹镒（公众号：科技新潮。视频号：小李君与AI）\n\n生成时间：{日期时间}\n\n---`
+   - HTML：在页面底部添加醒目的AI生成标识区域，包含"本报告由OPC智脑（AI）生成"、作者信息和生成时间
 ---
 
 ## OPC智脑使用指南
