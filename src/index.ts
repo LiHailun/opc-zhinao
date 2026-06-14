@@ -72,7 +72,19 @@ export {
   skill5OutputSchema,
   ALL_OUTPUT_SCHEMAS,
   getOutputSchema,
+  getSemanticRules,
+  runSemanticValidation,
+  type SemanticRule,
 } from './core/output-schema';
+
+export {
+  validateAIOutput,
+  getUnderstandingTraps,
+  checkUnderstanding,
+  type ValidationIssue,
+  type ValidationResult,
+  type UnderstandingCheck,
+} from './core/ai-output-validator';
 
 // ============================================================
 // Skill1：Idea可行性研判

@@ -521,3 +521,113 @@ export const ALL_OUTPUT_SCHEMAS = {
 export function getOutputSchema(skillId: string): Record<string, unknown> | undefined {
   return ALL_OUTPUT_SCHEMAS[skillId as keyof typeof ALL_OUTPUT_SCHEMAS];
 }
+
+// ============================================================
+// 语义校验规则（L2/L3层，供ai-output-validator.ts使用）
+// ============================================================
+
+export interface SemanticRule {
+  id: string;
+  layer: 'L2' | 'L3';
+  description: string;
+  check: (output: Record<string, unknown>) => boolean;
+  errorMessage: string;
+  suggestion: string;
+}
+
+const SEMANTIC_RULES: Record<string, SemanticRule[]> = {
+  'skill1-idea-feasibility': [
+    {
+      id: 'S1_001',
+      layer: 'L2',
+      description: '伪需求不可判定为可行',
+      check: (o) => {
+        const dv = o.demandValidation as any;
+        const fl = o.feasibilityLevel as string;
+        return !(dv?.demandType === 'fake' && (fl === 'highly_feasible' || fl === 'feasible'));
+      },
+      errorMessage: '需求判定为"伪需求"但可行性为"可行"，逻辑矛盾',
+      suggestion: '伪需求应判定为"有挑战"或"不可行"',
+    },
+    {
+      id: 'S1_002',
+      layer: 'L3',
+      description: '个人匹配度各子项应在0-100范围',
+      check: (o) => {
+        const pm = o.personalMatch as any;
+        if (!pm) return true;
+        return [pm.skillMatch, pm.timeMatch, pm.budgetMatch, pm.overallMatch]
+          .filter((v) => v !== undefined)
+          .every((v) => v >= 0 && v <= 100);
+      },
+      errorMessage: '个人匹配度子项超出0-100范围',
+      suggestion: '所有匹配度评分必须在0-100之间',
+    },
+  ],
+  'skill2-mvp-design': [
+    {
+      id: 'S2_001',
+      layer: 'L2',
+      description: 'MVP核心功能不超过3个',
+      check: (o) => {
+        const core = (o.mvpScope as any)?.coreFeatures;
+        if (!core) return true;
+        return core.length <= 3;
+      },
+      errorMessage: 'MVP核心功能超过3个上限',
+      suggestion: '按一人创业者MVP铁律裁剪至3个以内',
+    },
+    {
+      id: 'S2_002',
+      layer: 'L3',
+      description: 'MVP总开发时间不超过2周(80小时)',
+      check: (o) => {
+        const core = (o.mvpScope as any)?.coreFeatures;
+        if (!core) return true;
+        const total = core.reduce((s: number, f: any) => s + (f.estimatedHours || 0), 0);
+        return total <= 80;
+      },
+      errorMessage: 'MVP总开发时间超过80小时',
+      suggestion: '裁剪功能或延长交付时间，并标注风险',
+    },
+  ],
+  'skill3-opc-compliance': [
+    {
+      id: 'S3_001',
+      layer: 'L2',
+      description: '主体选型必须给出理由',
+      check: (o) => {
+        const entity = o.entityRecommendation as any;
+        if (!entity) return true;
+        return !!entity.reasoning;
+      },
+      errorMessage: '主体选型缺少选型理由',
+      suggestion: '必须给出推荐该主体类型的具体理由',
+    },
+  ],
+  'skill4-seed-coldstart': [
+    {
+      id: 'S4_001',
+      layer: 'L2',
+      description: '目标种子用户数不低于10',
+      check: (o) => {
+        const target = (o.seedUserStrategy as any)?.targetSeedCount;
+        if (target === undefined) return true;
+        return target >= 10;
+      },
+      errorMessage: '目标种子用户数低于毕业条件(≥10人)',
+      suggestion: '调整目标种子用户数至10人以上',
+    },
+  ],
+  'skill5-scale-growth': [],
+};
+
+export function getSemanticRules(skillId: string): SemanticRule[] {
+  return SEMANTIC_RULES[skillId] || [];
+}
+
+export function runSemanticValidation(skillId: string, output: Record<string, unknown>): { passed: boolean; failures: SemanticRule[] } {
+  const rules = getSemanticRules(skillId);
+  const failures = rules.filter((r) => !r.check(output));
+  return { passed: failures.length === 0, failures };
+}
